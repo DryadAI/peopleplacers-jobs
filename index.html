@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People Placers — Legal Opportunities</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="wordmark">People Placers</div>
+      <p class="tagline">Connecting recruiters with top legal talent</p>
+    </div>
+  </header>
+
+  <!-- ===================== CONTROLS =================== -->
+  <section class="controls" aria-label="Search and filter">
+    <div class="controls-inner">
+      <div class="search-wrap">
+        <label for="search-input" class="sr-only">Search roles</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search by title, location, or keyword…"
+          autocomplete="off"
+          aria-label="Search roles"
+        />
+      </div>
+      <div class="filter-wrap">
+        <label for="location-select" class="sr-only">Filter by location</label>
+        <select id="location-select" aria-label="Filter by location">
+          <option value="">All locations</option>
+        </select>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===================== JOB GRID =================== -->
+  <main class="job-grid" id="job-grid" aria-label="Job listings">
+
+    <!-- Skeleton cards shown during initial load (hidden after data arrives) -->
+    <div class="skeleton-grid" id="skeleton-grid" aria-hidden="true">
+      <div class="skeleton-card"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-meta"></div><div class="sk sk-body"></div><div class="sk sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-meta"></div><div class="sk sk-body"></div><div class="sk sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-meta"></div><div class="sk sk-body"></div><div class="sk sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-meta"></div><div class="sk sk-body"></div><div class="sk sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-meta"></div><div class="sk sk-body"></div><div class="sk sk-btn"></div></div>
+      <div class="skeleton-card"><div class="sk sk-badge"></div><div class="sk sk-title"></div><div class="sk sk-meta"></div><div class="sk sk-body"></div><div class="sk sk-btn"></div></div>
+    </div>
+
+    <!-- Error state -->
+    <div class="state-panel" id="error-state" hidden>
+      <p class="state-icon">&#9888;</p>
+      <p class="state-title">Unable to load roles right now.</p>
+      <p class="state-body">Please try again or contact <a href="mailto:staff@peopleplacers.us">staff@peopleplacers.us</a></p>
+      <button class="btn-retry" id="btn-retry">Try again</button>
+    </div>
+
+    <!-- No data state (API returned 0 jobs) -->
+    <div class="state-panel" id="no-data-state" hidden>
+      <p class="state-icon">&#128336;</p>
+      <p class="state-title">No roles available right now.</p>
+      <p class="state-body">Check back soon.</p>
+    </div>
+
+    <!-- Empty state (filter returned 0 results) -->
+    <div class="state-panel" id="empty-state" hidden>
+      <p class="state-icon">&#128269;</p>
+      <p class="state-title">No roles match your search.</p>
+      <button class="btn-clear" id="btn-clear-filters">Clear filters</button>
+    </div>
+
+    <!-- Job cards injected here by app.js -->
+    <div class="cards-container" id="cards-container"></div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Questions? Contact us at <a href="mailto:staff@peopleplacers.us">staff@peopleplacers.us</a></p>
+      <p class="footer-note">&copy; People Placers. All firm identities are kept confidential.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
